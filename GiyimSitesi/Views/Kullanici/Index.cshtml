@@ -1,0 +1,45 @@
+﻿@model List<GiyimSitesi.Models.Kullanicilar>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>Index</h1>
+<a asp-action="Create" asp-controller="Kullanici" class="btn btn-primary mb-3">Yeni</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Adı</th>
+            <th>Soyadı</th>
+            <th>E-Posta</th>
+            <th>Şifre</th>
+            <th>Telefon</th>
+            <th>Kayıt Tarihi</th>
+            <th>Rol</th>
+            <th>Düzeltme</th>
+            <th>Silme</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>@row.Ad</td>
+                <td>@row.Soyad</td>
+                <td>@row.Eposta</td>
+                <td>@row.SifreHash</td>
+                <td>@row.Telefon</td>
+                <td>@row.KayıtTarihi</td>
+                <td>@row.Rol</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@row.KullaniciID" class="btn btn-warning btn-sm">Düzelt</a>
+                </td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@row.KullaniciID" class="btn btn-danger btn-sm">Sil</a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

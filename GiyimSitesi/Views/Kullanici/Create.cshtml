@@ -1,0 +1,40 @@
+﻿@model GiyimSitesi.Models.Kullanicilar
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>Create</h1>
+<form action="Create" method="post">
+    <div class="mb-3">
+        <label>Adı</label>
+        <input type="text" asp-for="Ad" class="form-control"/>
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Soyadı</label>
+        <input type="text" asp-for="Soyad" class="form-control" />
+        <span asp-validation-for="Soyad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>E-Posta</label>
+        <input type="email" asp-for="Eposta" class="form-control" />
+        <span asp-validation-for="Eposta" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Sifre</label>
+        <input type="text" asp-for="SifreHash" class="form-control" />
+        <span asp-validation-for="SifreHash" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Telefon</label>
+        <input type="tel" asp-for="Telefon" class="form-control" />
+        <span asp-validation-for="Telefon" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Rol</label>
+        <input type="text" asp-for="Rol" class="form-control" />
+        <span asp-validation-for="Rol" class="text-danger"></span>
+    </div>
+    <input type="submit" value="Kayıt" class="btn btn-success"/>
+</form>
