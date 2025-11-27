@@ -5,32 +5,40 @@
 }
 
 <h1>Düzelt</h1>
-<input type="hidden" asp-for="KullaniciID"/>
-<form action="Edit" method="post">
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="KullaniciID" />
+
     <div class="mb-3">
         <label>Adı</label>
         <input type="text" asp-for="Ad" class="form-control" />
     </div>
+
     <div class="mb-3">
         <label>Soyadı</label>
         <input type="text" asp-for="Soyad" class="form-control" />
     </div>
+
     <div class="mb-3">
         <label>E-Posta</label>
         <input type="email" asp-for="Eposta" class="form-control" />
     </div>
+
     <div class="mb-3">
-        <label>Sifre</label>
+        <label>Şifre</label>
         <input type="text" asp-for="SifreHash" class="form-control" />
     </div>
+
     <div class="mb-3">
         <label>Telefon</label>
         <input type="tel" asp-for="Telefon" class="form-control" />
     </div>
+
     <div class="mb-3">
         <label>Rol</label>
         <input type="text" asp-for="Rol" class="form-control" />
     </div>
+
     <input type="submit" value="Kayıt" class="btn btn-success" />
 </form>
 

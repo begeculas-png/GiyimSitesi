@@ -22,6 +22,35 @@ namespace GiyimSitesi.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("GiyimSitesi.Models.Comments", b =>
+                {
+                    b.Property<int>("CommentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CommentId"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UrunId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("CommentId");
+
+                    b.HasIndex("UrunId");
+
+                    b.ToTable("Commentss");
+                });
+
             modelBuilder.Entity("GiyimSitesi.Models.Kategoriler", b =>
                 {
                     b.Property<int>("KategoriId")
@@ -81,6 +110,100 @@ namespace GiyimSitesi.Migrations
                     b.HasKey("KullaniciID");
 
                     b.ToTable("Kullanicilars");
+                });
+
+            modelBuilder.Entity("GiyimSitesi.Models.UrunYildiz", b =>
+                {
+                    b.Property<int>("UrunYildizId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UrunYildizId"));
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UrunId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("YildizSayisi")
+                        .HasColumnType("int");
+
+                    b.HasKey("UrunYildizId");
+
+                    b.ToTable("UrunYildizs");
+                });
+
+            modelBuilder.Entity("GiyimSitesi.Models.Urunler", b =>
+                {
+                    b.Property<int>("UrunId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UrunId"));
+
+                    b.Property<string>("Aciklama")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Aktif")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Beden")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("Fiyat")
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("GorselUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("KategoriId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Renk")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("StokAdet")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UrunAd")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UrunId");
+
+                    b.HasIndex("KategoriId");
+
+                    b.ToTable("Urunlers");
+                });
+
+            modelBuilder.Entity("GiyimSitesi.Models.Comments", b =>
+                {
+                    b.HasOne("GiyimSitesi.Models.Urunler", "urunler")
+                        .WithMany("Comments")
+                        .HasForeignKey("UrunId");
+
+                    b.Navigation("urunler");
+                });
+
+            modelBuilder.Entity("GiyimSitesi.Models.Urunler", b =>
+                {
+                    b.HasOne("GiyimSitesi.Models.Kategoriler", "Kategoriler")
+                        .WithMany("Urunlers")
+                        .HasForeignKey("KategoriId");
+
+                    b.Navigation("Kategoriler");
+                });
+
+            modelBuilder.Entity("GiyimSitesi.Models.Kategoriler", b =>
+                {
+                    b.Navigation("Urunlers");
+                });
+
+            modelBuilder.Entity("GiyimSitesi.Models.Urunler", b =>
+                {
+                    b.Navigation("Comments");
                 });
 #pragma warning restore 612, 618
         }

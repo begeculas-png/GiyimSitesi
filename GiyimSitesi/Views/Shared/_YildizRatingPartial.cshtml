@@ -1,0 +1,44 @@
+﻿
+@model int
+<div class="start-rating" data-current="@Model">
+	<input type="hidden" class="star-rating-value" value="@Model" />
+
+	<span class="star" data-value="1">&#9733</span>
+	<span class="star" data-value="2">&#9733</span>
+	<span class="star" data-value="3">&#9733</span>
+	<span class="star" data-value="4">&#9733</span>
+	<span class="star" data-value="5">&#9733</span>
+</div>
+<style>
+	.star-rating{font-size:2rem; cursor:pointer; }
+	.star {color:#ccc; }
+		.star.selected {color: gold;}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    $(document).ready(function(){
+        var currentRating = parseInt($('.star-rating').data('current'));
+        highlightStars(currentRating);
+
+        $('.star').on('click', function(){
+            var rating = $(this).data('value');
+            // Hangi yıldızın seçildiğini belirledik
+            $('.star-rating-value').val(rating);
+            // Burada içindeki gizli inputun değerini güncelledik
+            highlightStars(rating);
+            // Burada isterseniz AJAX ile sunucuya puan kaydedebilirsiniz
+        });
+
+        // Yıldızları vurgulama fonksiyonu (renklendirme)
+        function highlightStars(rating){
+            $('.star').each(function(){
+                var starValue = $(this).data('value');
+                if(starValue <= rating){
+                    $(this).addClass('selected');
+                }else{
+                    $(this).removeClass('selected');
+                }
+            });
+        }
+    });
+</script>

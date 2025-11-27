@@ -12,5 +12,6 @@ namespace GiyimSitesi.Models
         [Required(ErrorMessage ="Açıklama Boş Bırakılamaz")]
         [Display(Name = "Açıklama")]
         public string Aciklama { get; set; }
+        public ICollection<Urunler>? Urunlers { get; set; }
     }
 }
